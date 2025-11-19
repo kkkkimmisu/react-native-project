@@ -1,17 +1,17 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button } from 'react-native';
 import React, { useState } from "react";
+import {useStore} from "./store";
 
 export default function App() {
   const [number, setNumber] = useState(0);
-
+  const { count, increase } = useStore();
 
   return (
     <View style={styles.container}>
-     <Text style={{ fontSize: 50 }}>결과 : {number}</Text>
+     <Text style={{ fontSize: 50 }}>결과 : {count}</Text>
       <View style={{flexDirection: "row",gap: 10 }}>
-        <Button title="증가" onPress={() => setNumber(number + 1)}/>
-        <Button title="감소" onPress={() => {if(number>0){setNumber(number - 1);}}}/>
+        <Button title="증가" onPress={increase}/>
       </View>
       <StatusBar style="auto" />
     
